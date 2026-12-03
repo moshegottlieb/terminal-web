@@ -4,6 +4,22 @@ export interface ContentPage {
   title: string;
   content?: (ContentItem | string)[];
   'content-url'?: string;
+  preview: PagePreview;
+}
+
+// Link-preview card for a page, rendered into static HTML at build time
+export interface PagePreview {
+  description: string;
+  // Defaults to the page title
+  title?: string;
+  // Square icon or logo; defaults to the site image
+  image?: string;
+}
+
+export interface SiteInfo {
+  url: string;
+  name: string;
+  image: string;
 }
 
 export interface ContentItem {

@@ -44,6 +44,33 @@ Or with lazy-loaded content:
 
 When `content-url` is used, the file is only fetched when the user navigates to that page. The file contains the content array directly. Inline `content` and `content-url` are mutually exclusive; if both are present, inline `content` takes priority.
 
+### Link previews
+
+Every page needs a `preview`, used for the card shown when its link is shared (Bluesky, Slack, iMessage, …):
+
+```json
+{
+  "sharkterm": {
+    "type": "page",
+    "route": "/projects/sharkterm",
+    "title": "SharkTerm",
+    "content-url": "content/sharkterm.json",
+    "preview": {
+      "description": "The terminal app you always wanted: ...",
+      "image": "img/apps/sharkterm.png"
+    }
+  }
+}
+```
+
+- `description` (required): the card's text
+- `image` (optional): a square icon, drawn onto a 1200×630 card; defaults to `site.image`
+- `title` (optional): defaults to the page `title`
+
+The top-level `site` key holds the defaults: `url` (for absolute links), `name` and `image`.
+
+Crawlers don't run JS, so the build writes a static copy of `index.html` for every route with that page's `og:` tags (`dist/projects/sharkterm.html`, …), and renders the cards into `dist/<hash>/previews/`. Rendering uses macOS `sips`.
+
 ### Content items
 
 Content is an array of items. A plain string is shorthand for a text item.
@@ -127,7 +154,9 @@ The selected theme is persisted in `localStorage`.
 
 ```
 dist/
-  index.html              # only file to invalidate on CloudFront
+  index.html              # home page, and the SPA fallback for unknown routes
+  about.html              # one HTML file per route, with its link-preview tags
+  projects/sharkterm.html
   favicon.ico
   robots.txt
   bimi.svg
@@ -137,10 +166,11 @@ dist/
     content/
     fonts/
     img/
+    previews/             # link-preview cards
     themes/
     manifest.json
     logo192.png
     logo512.png
 ```
 
-All assets are under a git-hash directory. To deploy, upload `dist/` to S3 and invalidate only `/index.html` on CloudFront.
+All assets are under a git-hash directory. `./deploy.sh` uploads `dist/` to S3, with each route page as an extensionless key (`projects/sharkterm.html` → `projects/sharkterm`), and invalidates CloudFront.

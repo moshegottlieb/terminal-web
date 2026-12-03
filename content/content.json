@@ -1,4 +1,9 @@
 {
+    "site": {
+        "url": "https://sharkfood.com",
+        "name": "Sharkfood",
+        "image": "logo512.png"
+    },
     "menu": [
         {
             "label": "File",
@@ -124,132 +129,218 @@
                     }
                 ]
             }
-        ]
+        ],
+        "preview": {
+            "description": "Apps for Mac, iPad and iPhone: SharkTerm, SharkDown, Shark Slides and Shark Stats. Software development since 2010."
+        }
     },
     "privacy": {
         "type": "page",
         "route": "/privacypolicy",
         "title": "Privacy Policy",
-        "content-url": "content/privacy.json"
+        "content-url": "content/privacy.json",
+        "preview": {
+            "title": "Sharkfood Privacy Policy",
+            "description": "This website doesn't track you, uses no cookies and keeps no personal information."
+        }
     },
     "about": {
         "type": "page",
         "route": "/about",
         "title": "About Sharkfood",
-        "content-url": "content/about.json"
+        "content-url": "content/about.json",
+        "preview": {
+            "description": "A Berlin-based software shop since 2010, building iOS, Android, web and C++ projects, on time and on budget."
+        }
     },
     "projects": {
         "type": "page",
         "route": "/projects",
         "title": "Projects",
-        "content-url": "content/projects.json"
+        "content-url": "content/projects.json",
+        "preview": {
+            "title": "Sharkfood Projects",
+            "description": "SharkTerm, SharkDown, Shark Slides, Shark Stats, Fin Fitness, Fooducate and more apps and projects built by Sharkfood."
+        }
     },
     "sharkterm": {
         "type": "page",
         "route": "/projects/sharkterm",
         "title": "SharkTerm",
-        "content-url": "content/sharkterm.json"
+        "content-url": "content/sharkterm.json",
+        "preview": {
+            "description": "The terminal app you always wanted: a CRT screen, a superior text UI, and built-in SSH and Azure SSH. For Mac, iPad and iPhone.",
+            "image": "img/apps/sharkterm.png"
+        }
     },
     "sharkdown": {
         "type": "page",
         "route": "/projects/sharkdown",
         "title": "SharkDown",
-        "content-url": "content/sharkdown.json"
+        "content-url": "content/sharkdown.json",
+        "preview": {
+            "description": "A Markdown editor for Mac, iPad and iPhone with a live preview, themes you can design yourself, and tools that do the tedious parts for you.",
+            "image": "img/apps/sharkdown.png"
+        }
     },
     "sharkslides": {
         "type": "page",
         "route": "/projects/sharkslides",
         "title": "Shark Slides",
-        "content-url": "content/sharkslides.json"
+        "content-url": "content/sharkslides.json",
+        "preview": {
+            "description": "A simple slideshow viewer for Photos, files and folders on your Mac, with shuffle and video playback.",
+            "image": "img/apps/sharkslides.png"
+        }
     },
     "sharkstats": {
         "type": "page",
         "route": "/projects/sharkstats",
         "title": "Shark Stats",
-        "content-url": "content/sharkstats.json"
+        "content-url": "content/sharkstats.json",
+        "preview": {
+            "description": "Hassle-free network monitoring in your Mac's menu bar: download and upload bandwidth as a graph and text.",
+            "image": "img/apps/sharkstats.png"
+        }
     },
     "finfitness": {
         "type": "page",
         "route": "/projects/finfitness",
         "title": "Fin Fitness",
-        "content-url": "content/finfitness.json"
+        "content-url": "content/finfitness.json",
+        "preview": {
+            "description": "A clean, private running and walking log: import workouts from Apple Health, add notes, photos and places, and track shoe mileage.",
+            "image": "img/apps/finfitness.jpg"
+        }
     },
     "fooducate": {
         "type": "page",
         "route": "/projects/fooducate",
         "title": "Fooducate",
-        "content-url": "content/fooducate.json"
+        "content-url": "content/fooducate.json",
+        "preview": {
+            "description": "Eat a little better. A top 10 Food & Health app on the App Store, built from 2010 to 2022, until it was sold to Maple Media.",
+            "image": "img/apps/fooducate.jpg"
+        }
     },
     "instant-talk": {
         "type": "page",
         "route": "/projects/instant-talk",
         "title": "Instant Talk",
-        "content-url": "content/instant-talk.json"
+        "content-url": "content/instant-talk.json",
+        "preview": {
+            "description": "Push To Talk client for the IPRS system, built for Mobile Tornado: realtime calls with sub-second setup, and an instant messenger.",
+            "image": "img/apps/instanttalk.jpg"
+        }
     },
     "iprs-firewall": {
         "type": "page",
         "route": "/projects/iprs-firewall",
         "title": "IPRS Firewall",
-        "content-url": "content/iprs-firewall.json"
+        "content-url": "content/iprs-firewall.json",
+        "preview": {
+            "description": "A Linux packet-filtering gateway built for Mobile Tornado, protecting the IPRS server from invalid packets and DoS attacks.",
+            "image": "img/apps/firewall.png"
+        }
     },
     "secret": {
         "type": "page",
         "route": "/projects/secret",
         "title": "Top Secret",
-        "content-url": "content/secret.json"
+        "content-url": "content/secret.json",
+        "preview": {
+            "description": "A new instant messenger with a unique set of features and Signal end-to-end encryption. The rest is classified.",
+            "image": "img/apps/secret.png"
+        }
     },
     "clalit": {
         "type": "page",
         "route": "/projects/clalit",
         "title": "Clalit Child Development",
-        "content-url": "content/clalit.json"
+        "content-url": "content/clalit.json",
+        "preview": {
+            "description": "Built for Clalit, the largest HMO in Israel: an iOS and Android app that tracks a child's development from birth to age 2.",
+            "image": "img/apps/clalit.jpg"
+        }
     },
     "finfitness-privacy": {
         "type": "page",
         "route": "/finfitness/privacy-policy",
         "title": "Fin Fitness Privacy Policy",
-        "content-url": "content/finfitness-privacy.json"
+        "content-url": "content/finfitness-privacy.json",
+        "preview": {
+            "description": "Fin Fitness is designed to respect your privacy. The app does not collect, store, or transmit your personal data to the developer.",
+            "image": "img/apps/finfitness.jpg"
+        }
     },
     "finfitness-privacy-de": {
         "type": "page",
         "route": "/finfitness/privacy-policy-de",
         "title": "Fin Fitness Datenschutzerklärung",
-        "content-url": "content/finfitness-privacy-de.json"
+        "content-url": "content/finfitness-privacy-de.json",
+        "preview": {
+            "description": "Fin Fitness wurde entwickelt, um Ihre Privatsphäre zu respektieren. Die App erfasst, speichert oder überträgt keine Ihrer persönlichen Daten an den Entwickler.",
+            "image": "img/apps/finfitness.jpg"
+        }
     },
     "finfitness-privacy-he": {
         "type": "page",
         "route": "/finfitness/privacy-policy-he",
         "title": "מדיניות פרטיות Fin Fitness",
-        "content-url": "content/finfitness-privacy-he.json"
+        "content-url": "content/finfitness-privacy-he.json",
+        "preview": {
+            "description": "Fin Fitness תוכננה לכבד את הפרטיות שלך. האפליקציה אינה אוספת, מאחסנת או מעבירה את המידע האישי שלך למפתח.",
+            "image": "img/apps/finfitness.jpg"
+        }
     },
     "sharkterm-privacy": {
         "type": "page",
         "route": "/sharkterm/privacy-policy",
         "title": "SharkTerm Privacy Policy",
-        "content-url": "content/sharkterm-privacy.json"
+        "content-url": "content/sharkterm-privacy.json",
+        "preview": {
+            "description": "SharkTerm is designed to respect your privacy. The app does not collect, store, or transmit your personal data to the developer.",
+            "image": "img/apps/sharkterm.png"
+        }
     },
     "sharkdown-privacy": {
         "type": "page",
         "route": "/sharkdown/privacy-policy",
         "title": "SharkDown Privacy Policy",
-        "content-url": "content/sharkdown-privacy.json"
+        "content-url": "content/sharkdown-privacy.json",
+        "preview": {
+            "description": "SharkDown is designed to respect your privacy. The app does not collect, store, or transmit your personal data to the developer.",
+            "image": "img/apps/sharkdown.png"
+        }
     },
     "sharkslides-privacy": {
         "type": "page",
         "route": "/sharkslides/privacy-policy",
         "title": "Shark Slides Privacy Policy",
-        "content-url": "content/sharkslides-privacy.json"
+        "content-url": "content/sharkslides-privacy.json",
+        "preview": {
+            "description": "Shark Slides is designed to respect your privacy. The app does not collect, store, or transmit your personal data to the developer.",
+            "image": "img/apps/sharkslides.png"
+        }
     },
     "sharkstats-privacy": {
         "type": "page",
         "route": "/sharkstats/privacy-policy",
         "title": "Shark Stats Privacy Policy",
-        "content-url": "content/sharkstats-privacy.json"
+        "content-url": "content/sharkstats-privacy.json",
+        "preview": {
+            "description": "Shark Stats is designed to respect your privacy. The app does not collect, store, or transmit your personal data to the developer.",
+            "image": "img/apps/sharkstats.png"
+        }
     },
     "contact": {
         "type": "page",
         "route": "/contact",
         "title": "Contact",
-        "content-url": "content/contact.json"
+        "content-url": "content/contact.json",
+        "preview": {
+            "title": "Contact Sharkfood",
+            "description": "Get in touch by email, or find Sharkfood on LinkedIn, GitHub and Stack Overflow."
+        }
     }
 }

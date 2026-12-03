@@ -3,7 +3,7 @@ import path from 'path';
 import { execSync } from 'child_process';
 
 const ROOT = path.resolve(__dirname, '..');
-const WATCH_DIRS = ['src', 'themes', 'content'];
+const WATCH_DIRS = ['src', 'themes', 'content', 'scripts'];
 const WATCH_FILES = ['style.css', 'index.html'];
 
 let timeout: ReturnType<typeof setTimeout> | null = null;

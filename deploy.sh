@@ -1,5 +1,5 @@
 #!/bin/bash
-# Builds the site, uploads dist/ to S3, invalidates /index.html on CloudFront.
+# Builds the site, uploads dist/ to S3, invalidates CloudFront.
 set -euo pipefail
 
 S3_BUCKET="www.sharkfood.com"
@@ -23,14 +23,21 @@ fi
 ./build.sh
 
 echo ">>> Uploading to s3://$S3_BUCKET/"
-# index.html goes last so the new version only flips once its assets exist
-aws s3 sync dist/ "s3://$S3_BUCKET/" --region "$AWS_REGION" --exclude index.html --exclude "*.DS_Store"
-# no-cache so browsers always revalidate index.html; assets are immutable under their hash dir
+# HTML goes last so the new version only flips once its assets exist
+aws s3 sync dist/ "s3://$S3_BUCKET/" --region "$AWS_REGION" --exclude "*.html" --exclude "*.DS_Store"
+# Route pages become extensionless keys, so /projects/x is served with its own link-preview tags
+(cd dist && find . -name '*.html' ! -path ./index.html) | while read -r page; do
+    page="${page#./}"
+    aws s3 cp "dist/$page" "s3://$S3_BUCKET/${page%.html}" --region "$AWS_REGION" \
+        --content-type "text/html" --cache-control "no-cache, must-revalidate" >/dev/null
+done
+# no-cache so browsers always revalidate HTML; assets are immutable under their hash dir
 aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --region "$AWS_REGION" \
     --cache-control "no-cache, must-revalidate"
 
-echo ">>> Invalidating /index.html on $CLOUDFRONT_DISTRIBUTION_ID"
-aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/index.html" >/dev/null
+# Wildcard also clears cached SPA-fallback error responses on route paths
+echo ">>> Invalidating /* on $CLOUDFRONT_DISTRIBUTION_ID"
+aws cloudfront create-invalidation --distribution-id "$CLOUDFRONT_DISTRIBUTION_ID" --paths "/*" >/dev/null
 
 HASH=$(git rev-parse --short HEAD)
 echo ">>> Removing old version directories (keeping $HASH)"

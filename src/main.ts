@@ -122,6 +122,7 @@ class TerminalState {
       // Extract menu definition if present
       this.menuData = data.menu || [];
       delete data.menu;
+      delete data.site;
       // Remaining entries are pages
       this.contentData = data;
       // Build route map from page routes

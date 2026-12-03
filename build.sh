@@ -18,6 +18,7 @@ mkdir -p "dist/$HASH"
 # Type check
 echo "Type checking..."
 npx tsc --noEmit
+npx tsc -p tsconfig.node.json
 
 # Bundle TypeScript
 echo "Bundling..."
@@ -46,5 +47,9 @@ sed -e "s|href=\"/style.css\"|href=\"/$HASH/style.css\"|" \
     -e "s|</head>|  <script>var ASSET_BASE=\"/$HASH/\";</script>\n</head>|" \
     index.html > dist/index.html
 
+# Crawlers don't run JS, so each route gets its own HTML with link-preview tags
+echo "Generating link previews..."
+npx tsx scripts/link-previews.ts "$HASH"
+
 echo "Build complete -> dist/ (hash: $HASH)"
-echo "Deploy: upload dist/ to S3, invalidate only /index.html on CloudFront"
+echo "Deploy: ./deploy.sh"

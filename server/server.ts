@@ -20,15 +20,27 @@ const MIME_TYPES: Record<string, string> = {
   '.ttf': 'font/ttf',
 };
 
+function isFile(filePath: string): boolean {
+  return fs.existsSync(filePath) && fs.statSync(filePath).isFile();
+}
+
 const server = http.createServer((req: http.IncomingMessage, res: http.ServerResponse) => {
   const url = new URL(req.url || '/', `http://localhost:${PORT}`);
   const filePath = path.join(ROOT, url.pathname);
 
   // If the path points to an existing file, serve it
-  if (fs.existsSync(filePath) && fs.statSync(filePath).isFile()) {
+  if (isFile(filePath)) {
     const ext = path.extname(filePath);
     res.writeHead(200, { 'Content-Type': MIME_TYPES[ext] || 'application/octet-stream' });
     fs.createReadStream(filePath).pipe(res);
+    return;
+  }
+
+  // Route pages, which deploy uploads as extensionless keys
+  const pagePath = filePath + '.html';
+  if (url.pathname !== '/' && isFile(pagePath)) {
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    fs.createReadStream(pagePath).pipe(res);
     return;
   }
 
