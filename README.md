@@ -173,4 +173,4 @@ dist/
     logo512.png
 ```
 
-All assets are under a git-hash directory. `./deploy.sh` uploads `dist/` to S3, with each route page as an extensionless key (`projects/sharkterm.html` → `projects/sharkterm`), and invalidates CloudFront.
+All assets are under a git-hash directory. `./deploy.sh` uploads `dist/` to S3, with each route page as an extensionless key and its trailing-slash twin (`projects/sharkterm.html` → `projects/sharkterm` and `projects/sharkterm/`), and invalidates CloudFront.

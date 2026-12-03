@@ -142,7 +142,12 @@ class TerminalState {
 
   // Navigate by path (e.g. "/about", "/projects/fooducate")
   private async navigateToPath(path: string): Promise<void> {
-    const pageKey = this.routeMap[path];
+    // A trailing slash shows the same page, under its canonical URL
+    const route = path.replace(/\/+$/, '') || '/';
+    if (route !== path) {
+      history.replaceState(null, '', route + window.location.search + window.location.hash);
+    }
+    const pageKey = this.routeMap[route];
     if (pageKey && this.contentData[pageKey]) {
       const page = this.contentData[pageKey];
       // Lazy load content if needed

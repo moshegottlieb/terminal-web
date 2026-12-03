@@ -25,11 +25,13 @@ fi
 echo ">>> Uploading to s3://$S3_BUCKET/"
 # HTML goes last so the new version only flips once its assets exist
 aws s3 sync dist/ "s3://$S3_BUCKET/" --region "$AWS_REGION" --exclude "*.html" --exclude "*.DS_Store"
-# Route pages become extensionless keys, so /projects/x is served with its own link-preview tags
+# Route pages become extensionless keys, plus a trailing-slash twin, each with its own link-preview tags
 (cd dist && find . -name '*.html' ! -path ./index.html) | while read -r page; do
     page="${page#./}"
-    aws s3 cp "dist/$page" "s3://$S3_BUCKET/${page%.html}" --region "$AWS_REGION" \
-        --content-type "text/html" --cache-control "no-cache, must-revalidate" >/dev/null
+    for key in "${page%.html}" "${page%.html}/"; do
+        aws s3api put-object --bucket "$S3_BUCKET" --key "$key" --body "dist/$page" --region "$AWS_REGION" \
+            --content-type "text/html" --cache-control "no-cache, must-revalidate" >/dev/null </dev/null
+    done
 done
 # no-cache so browsers always revalidate HTML; assets are immutable under their hash dir
 aws s3 cp dist/index.html "s3://$S3_BUCKET/index.html" --region "$AWS_REGION" \

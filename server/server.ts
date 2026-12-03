@@ -36,9 +36,10 @@ const server = http.createServer((req: http.IncomingMessage, res: http.ServerRes
     return;
   }
 
-  // Route pages, which deploy uploads as extensionless keys
-  const pagePath = filePath + '.html';
-  if (url.pathname !== '/' && isFile(pagePath)) {
+  // Route pages, which deploy uploads as extensionless keys, with and without a trailing slash
+  const route = url.pathname.replace(/\/+$/, '');
+  const pagePath = path.join(ROOT, route + '.html');
+  if (route !== '' && isFile(pagePath)) {
     res.writeHead(200, { 'Content-Type': 'text/html' });
     fs.createReadStream(pagePath).pipe(res);
     return;
