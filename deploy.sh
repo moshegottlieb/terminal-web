@@ -5,6 +5,7 @@ set -euo pipefail
 S3_BUCKET="www.sharkfood.com"
 CLOUDFRONT_DISTRIBUTION_ID="E2H76RSG93HSS5"
 AWS_REGION="eu-central-1"
+export AWS_PROFILE="sharkfood"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 cd "$SCRIPT_DIR"
